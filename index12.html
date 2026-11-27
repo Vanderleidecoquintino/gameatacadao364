@@ -56,10 +56,10 @@ function draw(){
     }
   }
 
-  // 2. Desenha os quadrados azuis e numera sequencialmente (1, 2, 3... n+1) por fileira
+  // 2. Desenha os quadrados azuis e numera invertido (do último para o primeiro)
   let numPrateleira = 0;
-  for(let x=0;x<COLS;x++){
-    for(let y=0;y<ROWS;y++){
+  for(let x=COLS-1;x>=0;x--){
+    for(let y=ROWS-1;y>=0;y--){
       if(lab[y][x]==1){
         numPrateleira++;
 
@@ -69,7 +69,7 @@ function draw(){
         ctx.fillStyle='#1e40af';
         ctx.fillRect(x*W+1,y*H+1,W-2,H-2);
 
-        // Número sequencial centralizado no quadrado
+        // Número sequencial invertido centralizado no quadrado
         ctx.fillStyle='#0f0';
         ctx.font='bold 10px monospace';
         ctx.textAlign='center';
